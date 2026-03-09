@@ -1,5 +1,5 @@
 import React from "react";
-import { Property } from "@/app/data/mockProperties";
+import { Property } from "@/lib/types";
 
 type Props = {
     property: Property;

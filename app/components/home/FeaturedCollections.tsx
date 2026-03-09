@@ -1,8 +1,12 @@
 import React from "react";
 import PropertyCard from "@/app/components/ui/PropertyCard";
-import { featuredProperties } from "@/app/data/mockProperties";
+import { Property } from "@/lib/types";
 
-export default function FeaturedCollections() {
+type Props = {
+    properties: Property[];
+};
+
+export default function FeaturedCollections({ properties }: Props) {
     return (
         <section className="mb-16">
             <div className="flex items-end justify-between mb-8">
@@ -18,7 +22,7 @@ export default function FeaturedCollections() {
                 </a>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {featuredProperties.map((property) => (
+                {properties.map((property) => (
                     <PropertyCard key={property.id} property={property} variant="large" />
                 ))}
             </div>
