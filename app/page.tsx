@@ -1,8 +1,8 @@
 import React from "react";
-import NavBar from "./components/NavBar";
-import HeroSection from "./components/HeroSection";
-import FeaturedCollections from "./components/FeaturedCollections";
-import NewInMarket from "./components/NewInMarket";
+import NavBar from "./components/layout/NavBar";
+import HeroSection from "./components/home/HeroSection";
+import FeaturedCollections from "./components/home/FeaturedCollections";
+import NewInMarket from "./components/home/NewInMarket";
 
 export default function Home() {
   return (

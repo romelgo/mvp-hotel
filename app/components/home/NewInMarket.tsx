@@ -1,6 +1,6 @@
 import React from "react";
-import PropertyCard from "./PropertyCard";
-import { newMarketProperties } from "../data/mockProperties";
+import PropertyCard from "@/app/components/ui/PropertyCard";
+import { newMarketProperties } from "@/app/data/mockProperties";
 
 export default function NewInMarket() {
     return (
@@ -23,20 +23,13 @@ export default function NewInMarket() {
                 </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {newMarketProperties.map((property, index) => {
-                    let className = "";
-                    if (index === 4) className = "hidden xl:flex";
-                    if (index === 5) className = "hidden lg:flex";
-
-                    return (
-                        <PropertyCard
-                            key={property.id}
-                            property={property}
-                            variant="standard"
-                            className={className}
-                        />
-                    );
-                })}
+                {newMarketProperties.map((property) => (
+                    <PropertyCard
+                        key={property.id}
+                        property={property}
+                        variant="standard"
+                    />
+                ))}
             </div>
             <div className="mt-12 text-center">
                 <button className="px-8 py-3 bg-white dark:bg-white/5 border border-nordic-dark/10 dark:border-white/10 hover:border-mosque hover:text-mosque text-nordic-dark dark:text-white font-medium rounded-lg transition-all hover:shadow-md">

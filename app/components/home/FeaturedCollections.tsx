@@ -1,6 +1,6 @@
 import React from "react";
-import PropertyCard from "./PropertyCard";
-import { featuredProperties } from "../data/mockProperties";
+import PropertyCard from "@/app/components/ui/PropertyCard";
+import { featuredProperties } from "@/app/data/mockProperties";
 
 export default function FeaturedCollections() {
     return (
