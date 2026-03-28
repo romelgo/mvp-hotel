@@ -24,6 +24,9 @@ type FetchOptions = {
     limit?: number;
     isFeatured?: boolean;
     status?: string;
+    q?: string;
+    beds?: number;
+    baths?: number;
 };
 
 export async function fetchProperties({
@@ -31,6 +34,9 @@ export async function fetchProperties({
     limit = 8,
     isFeatured,
     status,
+    q,
+    beds,
+    baths,
 }: FetchOptions = {}): Promise<PaginatedProperties> {
     const from = (page - 1) * limit;
     const to = from + limit - 1;
@@ -47,6 +53,18 @@ export async function fetchProperties({
 
     if (status) {
         query = query.eq("status", status);
+    }
+
+    if (q) {
+        query = query.or(`title.ilike.%${q}%,location.ilike.%${q}%`);
+    }
+
+    if (beds && beds > 0) {
+        query = query.gte("beds", beds);
+    }
+
+    if (baths && baths > 0) {
+        query = query.gte("baths", baths);
     }
 
     const { data, error, count } = await query;

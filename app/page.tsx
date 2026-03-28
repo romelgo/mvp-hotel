@@ -8,15 +8,18 @@ import { fetchProperties } from "@/lib/fetchProperties";
 const ITEMS_PER_PAGE = 8;
 
 type Props = {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; q?: string; beds?: string; baths?: string }>;
 };
 
 export default async function Home({ searchParams }: Props) {
   const params = await searchParams;
   const currentPage = Math.max(1, parseInt(params.page ?? "1", 10));
+  const query = params.q;
+  const beds = params.beds ? parseInt(params.beds, 10) : undefined;
+  const baths = params.baths ? parseInt(params.baths, 10) : undefined;
 
   const [marketResult, featuredResult] = await Promise.all([
-    fetchProperties({ page: currentPage, limit: ITEMS_PER_PAGE, isFeatured: false }),
+    fetchProperties({ page: currentPage, limit: ITEMS_PER_PAGE, isFeatured: false, q: query, beds, baths }),
     fetchProperties({ isFeatured: true, limit: 10 }),
   ]);
 
@@ -26,7 +29,7 @@ export default async function Home({ searchParams }: Props) {
     <>
       <NavBar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <HeroSection />
+        <HeroSection totalCount={marketResult.count} />
         <FeaturedCollections properties={featuredResult.data} />
         <NewInMarket
           properties={marketResult.data}
