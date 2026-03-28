@@ -8,8 +8,7 @@ export type Property = {
     beds: number;
     baths: number;
     area: number;
-    imageUrl: string;
-    images?: string[];
+    images: string[];
     slug: string;
     status: PropertyStatus;
     isFeatured: boolean;

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${property.title} | LuxeEstate`,
         description: `View details for ${property.title} located in ${property.location}. Price: ${property.price}.`,
         openGraph: {
-            images: [property.imageUrl],
+            images: [property.images[0]],
         }
     };
 }
@@ -37,10 +37,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
         return notFound();
     }
 
-    // Determine the array of images to show (fallback to single imageUrl if images array is empty)
-    const galleryImages = (property.images && property.images.length > 0) 
-        ? property.images 
-        : [property.imageUrl];
+    // No fallback needed anymore as we guarantee property.images has items
 
     return (
         <div className="bg-clear-day text-nordic min-h-screen selection:bg-mosque/20">
@@ -52,7 +49,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
                     <div className="lg:col-span-8 space-y-4">
                         <div className="relative aspect-[16/10] overflow-hidden rounded-xl shadow-sm group bg-black">
                             <img 
-                                src={galleryImages[0]} 
+                                src={property.images[0]} 
                                 alt={property.title} 
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90"
                             />
@@ -69,9 +66,9 @@ export default async function PropertyDetailsPage({ params }: Props) {
                         </div>
 
                         {/* Thumbnail Carousel */}
-                        {galleryImages.length > 1 && (
+                        {property.images.length > 1 && (
                             <div className="flex gap-4 overflow-x-auto scrollbar-hide pb-2 snap-x">
-                                {galleryImages.map((img, idx) => (
+                                {property.images.map((img, idx) => (
                                     <div key={idx} className={`flex-none w-48 aspect-[4/3] rounded-lg overflow-hidden cursor-pointer transition-opacity snap-start ${idx === 0 ? 'ring-2 ring-mosque ring-offset-2 ring-offset-clear-day' : 'opacity-70 hover:opacity-100'}`}>
                                         <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
                                     </div>
