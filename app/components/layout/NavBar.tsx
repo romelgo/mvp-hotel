@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
 
 export default function NavBar() {
@@ -13,14 +14,14 @@ export default function NavBar() {
         <nav className="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-nordic-dark/10 dark:border-white/5 transition-colors duration-300">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
-                    <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <Link href="/" className="flex-shrink-0 flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
                         <div className="w-8 h-8 rounded-lg bg-nordic-dark flex items-center justify-center">
                             <span className="material-icons text-white text-lg">apartment</span>
                         </div>
                         <span className="text-xl font-semibold tracking-tight text-nordic-dark dark:text-white">
                             LuxeEstate
                         </span>
-                    </div>
+                    </Link>
                     <div className="hidden md:flex items-center space-x-8">
                         <a
                             className="text-mosque font-medium text-sm border-b-2 border-mosque px-1 py-1"

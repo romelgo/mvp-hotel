@@ -9,6 +9,8 @@ export type Property = {
     baths: number;
     area: number;
     imageUrl: string;
+    images?: string[];
+    slug: string;
     status: PropertyStatus;
     isFeatured: boolean;
     createdAt: string;

@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { Property } from "@/lib/types";
 
 type Props = {
@@ -10,7 +11,7 @@ type Props = {
 export default function PropertyCard({ property, variant = "standard", className = "" }: Props) {
     if (variant === "large") {
         return (
-            <div className={`group relative rounded-xl overflow-hidden shadow-soft bg-white dark:bg-white/5 cursor-pointer ${className}`}>
+            <Link href={`/properties/${property.slug}`} className={`group relative rounded-xl overflow-hidden shadow-soft bg-white dark:bg-white/5 block ${className}`}>
                 <div className="aspect-[4/3] w-full overflow-hidden relative">
                     <img
                         alt={property.title}
@@ -51,7 +52,7 @@ export default function PropertyCard({ property, variant = "standard", className
                         </div>
                     </div>
                 </div>
-            </div>
+            </Link>
         );
     }
 
@@ -60,7 +61,7 @@ export default function PropertyCard({ property, variant = "standard", className
     const badgeColors = isForSale ? "bg-nordic-dark/90 text-white" : "bg-mosque/90 text-white";
 
     return (
-        <article className={`bg-white dark:bg-white/5 rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col ${className}`}>
+        <Link href={`/properties/${property.slug}`} className={`bg-white dark:bg-white/5 rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col ${className}`}>
             <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                     alt={property.title}
@@ -101,6 +102,6 @@ export default function PropertyCard({ property, variant = "standard", className
                     </div>
                 </div>
             </div>
-        </article>
+        </Link>
     );
 }

@@ -12,6 +12,8 @@ function mapRow(row: any): Property {
         baths: row.baths,
         area: row.area,
         imageUrl: row.image_url,
+        images: row.images || [],
+        slug: row.slug || "",
         status: row.status,
         isFeatured: row.is_featured,
         createdAt: row.created_at,
@@ -59,4 +61,19 @@ export async function fetchProperties({
         data: (data ?? []).map(mapRow),
         count: count ?? 0,
     };
+}
+
+export async function fetchPropertyBySlug(slug: string): Promise<Property | null> {
+    const { data, error } = await supabase
+        .from("properties")
+        .select("*")
+        .eq("slug", slug)
+        .single();
+
+    if (error) {
+        console.error("[fetchPropertyBySlug] Supabase error:", error.message);
+        return null;
+    }
+
+    return data ? mapRow(data) : null;
 }
