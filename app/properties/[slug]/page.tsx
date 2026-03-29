@@ -4,6 +4,7 @@ import { fetchPropertyBySlug } from "@/lib/fetchProperties";
 import { Metadata } from "next";
 import NavBar from "@/app/components/layout/NavBar";
 import MapWrapper from "@/app/components/ui/MapWrapper";
+import PropertyGallery from "@/app/components/ui/PropertyGallery";
 
 type Props = {
     params: Promise<{ slug: string }>;
@@ -46,36 +47,12 @@ export default async function PropertyDetailsPage({ params }: Props) {
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
                     {/* Left Column - Gallery */}
-                    <div className="lg:col-span-8 space-y-4">
-                        <div className="relative aspect-[16/10] overflow-hidden rounded-xl shadow-sm group bg-black">
-                            <img 
-                                src={property.images[0]} 
-                                alt={property.title} 
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90"
-                            />
-                            <div className="absolute top-4 left-4 flex gap-2">
-                                {property.isFeatured && (
-                                    <span className="bg-mosque text-white text-xs font-medium px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">Featured</span>
-                                )}
-                                <span className="bg-white/90 backdrop-blur text-nordic text-xs font-medium px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">{property.status}</span>
-                            </div>
-                            <button className="absolute bottom-4 right-4 bg-white/90 hover:bg-white text-nordic px-4 py-2 rounded-lg text-sm font-medium shadow-lg backdrop-blur transition-all flex items-center gap-2">
-                                <span className="material-icons text-sm">grid_view</span>
-                                View All Photos
-                            </button>
-                        </div>
-
-                        {/* Thumbnail Carousel */}
-                        {property.images.length > 1 && (
-                            <div className="flex gap-4 overflow-x-auto scrollbar-hide pb-2 snap-x">
-                                {property.images.map((img, idx) => (
-                                    <div key={idx} className={`flex-none w-48 aspect-[4/3] rounded-lg overflow-hidden cursor-pointer transition-opacity snap-start ${idx === 0 ? 'ring-2 ring-mosque ring-offset-2 ring-offset-clear-day' : 'opacity-70 hover:opacity-100'}`}>
-                                        <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <PropertyGallery 
+                        images={property.images} 
+                        title={property.title} 
+                        isFeatured={property.isFeatured} 
+                        status={property.status} 
+                    />
 
                     {/* Right Column - Sticky Details Card */}
                     <div className="lg:col-span-4 relative">

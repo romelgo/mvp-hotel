@@ -13,14 +13,19 @@ export default function SearchAndFilter({ initialCount = 0 }: { initialCount?: n
     const [query, setQuery] = useState(searchParams.get("q") || "");
     const [beds, setBeds] = useState(parseInt(searchParams.get("beds") || "0", 10));
     const [baths, setBaths] = useState(parseInt(searchParams.get("baths") || "0", 10));
+    const [propertyType, setPropertyType] = useState(searchParams.get("type") || "All");
 
-    const handleSearch = () => {
+    const handleSearch = (newType?: string) => {
         const params = new URLSearchParams(searchParams.toString());
         if (query) params.set("q", query); else params.delete("q");
         // Maintain beds/baths if any
         if (beds > 0) params.set("beds", beds.toString()); else params.delete("beds");
         if (baths > 0) params.set("baths", baths.toString()); else params.delete("baths");
         
+        const typeToApply = typeof newType === 'string' ? newType : propertyType;
+        if (typeToApply && typeToApply !== 'All') params.set("type", typeToApply); 
+        else params.delete("type");
+
         router.push(`/?${params.toString()}`, { scroll: false });
     };
 
@@ -33,6 +38,7 @@ export default function SearchAndFilter({ initialCount = 0 }: { initialCount?: n
         setQuery("");
         setBeds(0);
         setBaths(0);
+        setPropertyType("All");
         router.push(`/`, { scroll: false });
         setIsModalOpen(false);
     };
@@ -55,7 +61,7 @@ export default function SearchAndFilter({ initialCount = 0 }: { initialCount?: n
                     onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                 />
                 <button 
-                    onClick={handleSearch}
+                    onClick={() => handleSearch()}
                     className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20">
                     Search
                 </button>
@@ -63,21 +69,21 @@ export default function SearchAndFilter({ initialCount = 0 }: { initialCount?: n
 
             {/* Pills and Filter Button */}
             <div className="flex items-center justify-center gap-3 overflow-x-auto hide-scroll py-6 px-4 -mx-4">
-                <button className="whitespace-nowrap px-5 py-2 rounded-full bg-nordic-dark text-white text-sm font-medium shadow-lg shadow-nordic-dark/10 transition-transform hover:-translate-y-0.5">
-                    All
-                </button>
-                <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-white/5 border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
-                    House
-                </button>
-                <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-white/5 border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
-                    Apartment
-                </button>
-                <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-white/5 border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
-                    Villa
-                </button>
-                <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-white/5 border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
-                    Penthouse
-                </button>
+                {['All', 'House', 'Apartment', 'Villa', 'Penthouse'].map((t) => (
+                    <button 
+                        key={t}
+                        onClick={() => {
+                            setPropertyType(t);
+                            handleSearch(t);
+                        }}
+                        className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-transform hover:-translate-y-0.5 ${
+                            propertyType === t 
+                            ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" 
+                            : "bg-white dark:bg-white/5 border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"
+                        }`}>
+                        {t}
+                    </button>
+                ))}
                 <div className="w-px h-6 bg-nordic-dark/10 mx-2"></div>
                 <button 
                     onClick={() => setIsModalOpen(true)}
@@ -161,12 +167,17 @@ export default function SearchAndFilter({ initialCount = 0 }: { initialCount?: n
                                 <div className="space-y-3">
                                     <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Property Type</label>
                                     <div className="relative">
-                                        <select className="w-full bg-[#f5f8f6] dark:bg-gray-800 border-0 rounded-lg py-3 pl-4 pr-10 text-gray-900 dark:text-white appearance-none focus:ring-2 focus:ring-[#006611] cursor-pointer">
-                                            <option>Any Type</option>
-                                            <option>House</option>
-                                            <option>Apartment</option>
-                                            <option>Condo</option>
-                                            <option>Townhouse</option>
+                                        <select 
+                                            value={propertyType}
+                                            onChange={(e) => setPropertyType(e.target.value)}
+                                            className="w-full bg-[#f5f8f6] dark:bg-gray-800 border-0 rounded-lg py-3 pl-4 pr-10 text-gray-900 dark:text-white appearance-none focus:ring-2 focus:ring-[#006611] cursor-pointer">
+                                            <option value="All">Any Type</option>
+                                            <option value="House">House</option>
+                                            <option value="Apartment">Apartment</option>
+                                            <option value="Condo">Condo</option>
+                                            <option value="Townhouse">Townhouse</option>
+                                            <option value="Villa">Villa</option>
+                                            <option value="Penthouse">Penthouse</option>
                                         </select>
                                         <span className="material-icons absolute right-3 top-3 text-gray-400 pointer-events-none">expand_more</span>
                                     </div>
