@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "sell": "Vender",
+    "buy": "Comprar",
+    "rent": "Alquilar",
+    "login": "Iniciar sesión",
+    "signup": "Registrarse",
+    "saved_homes": "Guardados"
+  },
+  "home": {
+    "hero_title_start": "Encuentra tu ",
+    "hero_title_highlight": "santuario",
+    "hero_title_end": ".",
+    "featured_title": "Colecciones Destacadas",
+    "featured_subtitle": "Propiedades de lujo para el ojo exigente.",
+    "view_all": "Ver todo",
+    "new_market_title": "Novedades en el Mercado",
+    "new_market_subtitle_1": " nuevas oportunidades — página ",
+    "new_market_subtitle_2": " de ",
+    "all": "Todo",
+    "buy": "Comprar",
+    "rent": "Alquilar"
+  },
+  "property": {
+    "top_rated_agent": "Agente Destacado",
+    "schedule_visit": "Agendar Visita",
+    "contact_agent": "Contactar Agente",
+    "features_title": "Características",
+    "sqm": "Metros Cuadrados",
+    "bedrooms": "Dormitorios",
+    "bathrooms": "Baños",
+    "garage": "Garaje",
+    "about_title": "Sobre esta casa",
+    "about_text_1": "Experimenta la vida moderna en esta impresionante propiedad ubicada en ",
+    "about_text_2": ". Con ",
+    "about_text_3": " amplios dormitorios y ",
+    "about_text_4": " baños, este hogar de ",
+    "about_text_5": "m² ofrece una mezcla excepcional de comodidad y estilo.",
+    "about_text_6": "El diseño de concepto abierto es perfecto tanto para el entretenimiento como para la vida cotidiana. Con acabados premium en todas partes y una ubicación privilegiada, esta propiedad en ",
+    "about_text_7": " no durará mucho en el mercado. Contáctenos hoy para programar una visita.",
+    "read_more": "Leer más",
+    "amenities_title": "Comodidades",
+    "featured_badge": "Destacado",
+    "view_all_photos": "Ver todas las fotos",
+    "amenities": {
+      "smart_home": "Sistema de Casa Inteligente",
+      "pool": "Piscina",
+      "heating": "Calefacción y AA Central",
+      "ev": "Estación de Carga EV"
+    }
+  },
+  "search": {
+    "placeholder": "Busca por ciudad, barrio o dirección...",
+    "search_btn": "Buscar",
+    "filters": "Filtros"
+  }
+}

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/layout/ThemeProvider";
+import { getLocale, getDictionary } from "@/lib/i18n";
+import { I18nProvider } from "./components/providers/I18nProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,11 +15,14 @@ export const metadata: Metadata = {
   description: "Premium Real Estate Platform",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+  const dictionary = await getDictionary(locale);
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -26,7 +31,9 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} antialiased selection:bg-mosque selection:text-white bg-background-light dark:bg-background-dark text-nordic-dark dark:text-white font-display`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {children}
+          <I18nProvider locale={locale} dictionary={dictionary}>
+            {children}
+          </I18nProvider>
         </ThemeProvider>
       </body>
     </html>

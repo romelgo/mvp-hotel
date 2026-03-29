@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "sell": "Sell",
+    "buy": "Buy",
+    "rent": "Rent",
+    "login": "Log in",
+    "signup": "Sign up",
+    "saved_homes": "Saved Homes"
+  },
+  "home": {
+    "hero_title_start": "Find your ",
+    "hero_title_highlight": "sanctuary",
+    "hero_title_end": ".",
+    "featured_title": "Featured Collections",
+    "featured_subtitle": "Curated properties for the discerning eye.",
+    "view_all": "View all",
+    "new_market_title": "New in Market",
+    "new_market_subtitle_1": " fresh opportunities — page ",
+    "new_market_subtitle_2": " of ",
+    "all": "All",
+    "buy": "Buy",
+    "rent": "Rent"
+  },
+  "property": {
+    "top_rated_agent": "Top Rated Agent",
+    "schedule_visit": "Schedule Visit",
+    "contact_agent": "Contact Agent",
+    "features_title": "Property Features",
+    "sqm": "Square Meters",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "garage": "Garage",
+    "about_title": "About this home",
+    "about_text_1": "Experience modern living in this stunning property located at ",
+    "about_text_2": ". Featuring ",
+    "about_text_3": " spacious bedrooms and ",
+    "about_text_4": " bathrooms, this ",
+    "about_text_5": "m² home offers an exceptional blend of comfort and style.",
+    "about_text_6": "The open-concept design is perfect for both entertaining and everyday living. With premium finishes throughout and a prime location, this ",
+    "about_text_7": " listing won't last long. Contact us today to schedule a viewing.",
+    "read_more": "Read more",
+    "amenities_title": "Amenities",
+    "featured_badge": "Featured",
+    "view_all_photos": "View All Photos",
+    "amenities": {
+      "smart_home": "Smart Home System",
+      "pool": "Swimming Pool",
+      "heating": "Central Heating & Cooling",
+      "ev": "Electric Vehicle Charging"
+    }
+  },
+  "search": {
+    "placeholder": "Search by city, neighborhood, or address...",
+    "search_btn": "Search",
+    "filters": "Filters"
+  }
+}

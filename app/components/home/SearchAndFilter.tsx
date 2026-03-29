@@ -2,10 +2,12 @@
 
 import React, { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useI18n } from "../providers/I18nProvider";
 
 export default function SearchAndFilter({ initialCount = 0 }: { initialCount?: number }) {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const { t } = useI18n();
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     
@@ -54,7 +56,7 @@ export default function SearchAndFilter({ initialCount = 0 }: { initialCount?: n
                 </div>
                 <input
                     className="block w-full pl-12 pr-32 py-4 rounded-xl border-none bg-white dark:bg-white/5 text-nordic-dark dark:text-white shadow-soft placeholder:text-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white dark:focus:bg-white/10 transition-all text-lg"
-                    placeholder="Search by city, neighborhood, or address..."
+                    placeholder={t.search.placeholder}
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
@@ -63,7 +65,7 @@ export default function SearchAndFilter({ initialCount = 0 }: { initialCount?: n
                 <button 
                     onClick={() => handleSearch()}
                     className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20">
-                    Search
+                    {t.search.search_btn}
                 </button>
             </div>
 
@@ -88,7 +90,7 @@ export default function SearchAndFilter({ initialCount = 0 }: { initialCount?: n
                 <button 
                     onClick={() => setIsModalOpen(true)}
                     className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark dark:text-gray-200 font-medium text-sm hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
-                    <span className="material-icons text-base">tune</span> Filters
+                    <span className="material-icons text-base">tune</span> {t.search.filters}
                 </button>
             </div>
 

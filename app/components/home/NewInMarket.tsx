@@ -2,6 +2,7 @@ import React from "react";
 import PropertyCard from "@/app/components/ui/PropertyCard";
 import PaginationControls from "@/app/components/ui/PaginationControls";
 import { Property } from "@/lib/types";
+import { getLocale, getDictionary } from "@/lib/i18n";
 
 type Props = {
     properties: Property[];
@@ -10,25 +11,28 @@ type Props = {
     totalCount: number;
 };
 
-export default function NewInMarket({ properties, currentPage, totalPages, totalCount }: Props) {
+export default async function NewInMarket({ properties, currentPage, totalPages, totalCount }: Props) {
+    const locale = await getLocale();
+    const t = await getDictionary(locale);
+
     return (
         <section>
             <div className="flex items-end justify-between mb-8">
                 <div>
-                    <h2 className="text-2xl font-light text-nordic-dark dark:text-white">New in Market</h2>
+                    <h2 className="text-2xl font-light text-nordic-dark dark:text-white">{t.home.new_market_title}</h2>
                     <p className="text-nordic-muted mt-1 text-sm">
-                        {totalCount} fresh opportunities — page {currentPage} of {totalPages}
+                        {totalCount}{t.home.new_market_subtitle_1}{currentPage}{t.home.new_market_subtitle_2}{totalPages}
                     </p>
                 </div>
                 <div className="hidden md:flex bg-white dark:bg-white/5 p-1 rounded-lg">
                     <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">
-                        All
+                        {t.home.all}
                     </button>
                     <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark dark:hover:text-white">
-                        Buy
+                        {t.home.buy}
                     </button>
                     <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark dark:hover:text-white">
-                        Rent
+                        {t.home.rent}
                     </button>
                 </div>
             </div>

@@ -3,9 +3,12 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
+import LanguageSelector from "./LanguageSelector";
+import { useI18n } from "../providers/I18nProvider";
 
 export default function NavBar() {
     const { theme, setTheme, resolvedTheme } = useTheme();
+    const { t } = useI18n();
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => setMounted(true), []);
@@ -27,19 +30,19 @@ export default function NavBar() {
                             className="text-mosque font-medium text-sm border-b-2 border-mosque px-1 py-1"
                             href="#"
                         >
-                            Buy
+                            {t.nav.buy}
                         </a>
                         <a
                             className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all"
                             href="#"
                         >
-                            Rent
+                            {t.nav.rent}
                         </a>
                         <a
                             className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all"
                             href="#"
                         >
-                            Sell
+                            {t.nav.sell}
                         </a>
                         <a
                             className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all"
@@ -49,6 +52,7 @@ export default function NavBar() {
                         </a>
                     </div>
                     <div className="flex items-center space-x-6">
+                        <LanguageSelector />
                         {mounted && (
                             <button
                                 onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}

@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "sell": "Qhatuy",
+    "buy": "Rantiy",
+    "rent": "Arrenday",
+    "login": "Yaykuy",
+    "signup": "Qillqakuy",
+    "saved_homes": "Waqaychasqa Wasikuna"
+  },
+  "home": {
+    "hero_title_start": "Maskay ",
+    "hero_title_highlight": "wasiykita",
+    "hero_title_end": ".",
+    "featured_title": "Sumaq Akllasqa Wasikuna",
+    "featured_subtitle": "Allin qhawaqkunapaq akllasqa wasikuna.",
+    "view_all": "Llapanta qhaway",
+    "new_market_title": "Musuq qhatupi",
+    "new_market_subtitle_1": " musuq wasikuna — p'anqa ",
+    "new_market_subtitle_2": " / ",
+    "all": "Llapan",
+    "buy": "Rantiy",
+    "rent": "Arrenday"
+  },
+  "property": {
+    "top_rated_agent": "Allin Qhatuykuq",
+    "schedule_visit": "Vicitanapaq Tupachiy",
+    "contact_agent": "Qhawaqwan Rimanakuy",
+    "features_title": "Wasiy Imayna Kasqan",
+    "sqm": "Tupuymanta (m²)",
+    "bedrooms": "Puñuna Wasikuna",
+    "bathrooms": "Armakuna Wasikuna",
+    "garage": "Garahe",
+    "about_title": "Kay wasimanta",
+    "about_text_1": "Sumaq kawsayta tariy kay sumaq wasipi, kaypi tiyaq ",
+    "about_text_2": ". ",
+    "about_text_3": " sumaq puñuna wasikunayuq, ",
+    "about_text_4": " armakuna wasikunayuq ima, kay ",
+    "about_text_5": "m² wasiqa sumaq samayta qusunki.",
+    "about_text_6": "Allin kicharirirqa wasiqa yanapasunki llapan raymikunapaq chaymanta sapa punchaw kawsaypaq. Allin ruwasqa kay ",
+    "about_text_7": " usqhayllata qhatukunqa. Kunan pacha waqyamuwayku vicitanapaq.",
+    "read_more": "Aswan ñawiriy",
+    "amenities_title": "Sumaqkuna",
+    "featured_badge": "Akllasqa",
+    "view_all_photos": "Llapan Funtukuna",
+    "amenities": {
+      "smart_home": "Yachayniyuq Wasi Llikay",
+      "pool": "Piscina",
+      "heating": "Q'uñichina / Chiriyachina",
+      "ev": "Karu puriq Carga"
+    }
+  },
+  "search": {
+    "placeholder": "Llaqta, barrio utaq direccion maskay...",
+    "search_btn": "Maskay",
+    "filters": "Filtrukuna"
+  }
+}
