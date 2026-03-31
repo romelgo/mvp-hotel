@@ -4,6 +4,8 @@ export type Property = {
     id: string;
     title: string;
     location: string;
+    latitude?: number | null;
+    longitude?: number | null;
     price: string;
     beds: number;
     baths: number;

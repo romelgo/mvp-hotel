@@ -54,6 +54,8 @@ export async function createProperty(formData: FormData) {
   const amenities = formData.getAll("amenities") as string[];
   const isFeatured = formData.get("is_featured") === "on";
   const imageFiles = formData.getAll("images") as File[];
+  const latitude = formData.get("latitude") ? Number(formData.get("latitude")) : null;
+  const longitude = formData.get("longitude") ? Number(formData.get("longitude")) : null;
 
   const slug = slugify(title);
 
@@ -76,6 +78,8 @@ export async function createProperty(formData: FormData) {
       is_featured: isFeatured,
       slug,
       images: [],
+      latitude,
+      longitude,
     })
     .select("id")
     .single();
@@ -115,6 +119,8 @@ export async function updateProperty(id: string, formData: FormData) {
   const amenities = formData.getAll("amenities") as string[];
   const isFeatured = formData.get("is_featured") === "on";
   const imageFiles = formData.getAll("images") as File[];
+  const latitude = formData.get("latitude") ? Number(formData.get("latitude")) : null;
+  const longitude = formData.get("longitude") ? Number(formData.get("longitude")) : null;
 
   // Keep existing images unless new ones were uploaded
   const existingImagesRaw = formData.get("existing_images") as string;
@@ -145,6 +151,8 @@ export async function updateProperty(id: string, formData: FormData) {
       amenities,
       is_featured: isFeatured,
       images: allImages,
+      latitude,
+      longitude,
     })
     .eq("id", id);
 

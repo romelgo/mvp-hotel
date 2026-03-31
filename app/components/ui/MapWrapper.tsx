@@ -11,6 +11,6 @@ const DynamicMap = dynamic(() => import("./PropertyMap"), {
     )
 });
 
-export default function MapWrapper({ address }: { address: string }) {
-    return <DynamicMap address={address} />;
+export default function MapWrapper({ address, latitude, longitude }: { address: string, latitude?: number | null, longitude?: number | null }) {
+    return <DynamicMap address={address} latitude={latitude} longitude={longitude} />;
 }

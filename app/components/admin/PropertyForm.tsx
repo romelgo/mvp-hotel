@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { createProperty, updateProperty } from "@/app/admin/properties/actions";
+import MapWrapper from "@/app/components/ui/MapWrapper";
 
 interface Property {
   id?: string;
@@ -12,6 +13,8 @@ interface Property {
   type?: string;
   description?: string;
   location?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   area?: number;
   year_built?: number | null;
   beds?: number;
@@ -63,6 +66,9 @@ export function PropertyForm({ mode, property }: PropertyFormProps) {
   const [existingImages, setExistingImages] = useState<string[]>(property?.images ?? []);
   const [newImagePreviews, setNewImagePreviews] = useState<{ file: File; preview: string }[]>([]);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>(property?.amenities ?? []);
+  const [lat, setLat] = useState<number | null>(property?.latitude ?? null);
+  const [lng, setLng] = useState<number | null>(property?.longitude ?? null);
+  const [locationValue, setLocationValue] = useState(property?.location ?? "");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -417,9 +423,55 @@ export function PropertyForm({ mode, property }: PropertyFormProps) {
                   name="location"
                   placeholder="Street Address, City, Zip"
                   type="text"
-                  defaultValue={property?.location ?? ""}
+                  value={locationValue}
+                  onChange={(e) => setLocationValue(e.target.value)}
                 />
               </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1.5 font-sf-pro" htmlFor="latitude">
+                    Latitude
+                  </label>
+                  <input
+                    className="w-full px-3 py-2 rounded-md border border-gray-200 bg-gray-50 text-[#19322F] placeholder-gray-400 focus:bg-white focus:ring-1 focus:ring-[#006655] focus:border-[#006655] transition-all text-sm font-sf-pro outline-none"
+                    id="latitude"
+                    name="latitude"
+                    placeholder="-90 to 90"
+                    type="number"
+                    step="any"
+                    min="-90"
+                    max="90"
+                    value={lat ?? ""}
+                    onChange={(e) => setLat(e.target.value ? parseFloat(e.target.value) : null)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1.5 font-sf-pro" htmlFor="longitude">
+                    Longitude
+                  </label>
+                  <input
+                    className="w-full px-3 py-2 rounded-md border border-gray-200 bg-gray-50 text-[#19322F] placeholder-gray-400 focus:bg-white focus:ring-1 focus:ring-[#006655] focus:border-[#006655] transition-all text-sm font-sf-pro outline-none"
+                    id="longitude"
+                    name="longitude"
+                    placeholder="-180 to 180"
+                    type="number"
+                    step="any"
+                    min="-180"
+                    max="180"
+                    value={lng ?? ""}
+                    onChange={(e) => setLng(e.target.value ? parseFloat(e.target.value) : null)}
+                  />
+                </div>
+              </div>
+              <p className="text-xs text-gray-400 font-sf-pro -mt-1">
+                <span className="material-icons text-xs align-middle mr-0.5">info</span>
+                Opcional — usada para mostrar el mapa en la ficha del inmueble
+              </p>
+              {lat !== null && lng !== null && !isNaN(lat) && !isNaN(lng) && (
+                <div className="h-64 mt-4 rounded-lg overflow-hidden border border-gray-200 shadow-inner z-0 relative">
+                  <MapWrapper address={locationValue || "Property Location"} latitude={lat} longitude={lng} />
+                </div>
+              )}
             </div>
           </div>
 

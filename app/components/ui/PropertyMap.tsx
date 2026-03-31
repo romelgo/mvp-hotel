@@ -16,16 +16,18 @@ const icon = typeof window !== "undefined" ? L.icon({
 
 interface PropertyMapProps {
     address: string;
+    latitude?: number | null;
+    longitude?: number | null;
 }
 
-export default function PropertyMap({ address }: PropertyMapProps) {
-    // Defaulting to a fixed coordinate for MVP since we don't have lat/lng in DB yet.
-    // In a real scenario, we'd use a geocoding service here based on the 'address' prop.
-    const coords: [number, number] = [37.4419, -122.1430];
+export default function PropertyMap({ address, latitude, longitude }: PropertyMapProps) {
+    // Defaulting to a fixed coordinate for MVP if we don't have lat/lng.
+    const hasCoordinates = latitude != null && longitude != null;
+    const coords: [number, number] = hasCoordinates ? [latitude as number, longitude as number] : [37.4419, -122.1430];
 
     return (
         <div className="w-full h-full min-h-[300px] rounded-lg overflow-hidden relative z-0">
-             <MapContainer center={coords} zoom={13} scrollWheelZoom={false} style={{ height: "100%", width: "100%" }}>
+             <MapContainer key={`${coords[0]}-${coords[1]}`} center={coords} zoom={hasCoordinates ? 15 : 13} scrollWheelZoom={false} style={{ height: "100%", width: "100%" }}>
                 <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
