@@ -80,6 +80,7 @@ export async function createProperty(formData: FormData) {
       images: [],
       latitude,
       longitude,
+      is_active: true,
     })
     .select("id")
     .single();
@@ -163,4 +164,19 @@ export async function updateProperty(id: string, formData: FormData) {
   revalidatePath("/admin/properties");
   revalidatePath(`/admin/properties/${id}/edit`);
   redirect("/admin/properties");
+}
+
+export async function togglePropertyActive(id: string, currentIsActive: boolean) {
+  const supabase = await createClient();
+
+  const { error } = await supabase
+    .from("properties")
+    .update({ is_active: !currentIsActive })
+    .eq("id", id);
+
+  if (error) {
+    throw new Error(`Failed to toggle property: ${error.message}`);
+  }
+
+  revalidatePath("/admin/properties");
 }

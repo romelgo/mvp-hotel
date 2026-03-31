@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import Image from "next/image";
+import { ToggleActiveButton } from "./ToggleActiveButton";
 
 export const revalidate = 0;
 
@@ -125,7 +126,12 @@ export default async function AdminPropertiesPage(props: { searchParams?: Promis
               </div>
 
               <div className="col-span-6 md:col-span-2">
-                {property.status === 'FOR SALE' ? (
+                {!property.is_active ? (
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-500 border border-gray-200">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gray-400 mr-1.5"></span>
+                    Inactive
+                  </span>
+                ) : property.status === 'FOR SALE' ? (
                   <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#D9ECC8] text-[#006655] border border-[#006655]/10">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#006655] mr-1.5"></span>
                     Active
@@ -142,9 +148,7 @@ export default async function AdminPropertiesPage(props: { searchParams?: Promis
                 <Link href={`/admin/properties/${property.id}/edit`} className="p-2 rounded-lg text-gray-400 hover:text-[#006655] hover:bg-[#D9ECC8]/30 transition-all">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                 </Link>
-                <button className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                </button>
+                <ToggleActiveButton id={property.id} isActive={property.is_active ?? true} />
               </div>
             </div>
           ))}

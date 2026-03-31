@@ -46,6 +46,7 @@ export async function fetchProperties({
     let query = supabase
         .from("properties")
         .select("*", { count: "exact" })
+        .eq("is_active", true)
         .order("created_at", { ascending: true })
         .range(from, to);
 
@@ -58,7 +59,9 @@ export async function fetchProperties({
     }
 
     if (q) {
-        query = query.or(`title.ilike.%${q}%,location.ilike.%${q}%`);
+        // Escape special LIKE characters to avoid pattern injection
+        const safeQ = q.replace(/[%_\\]/g, (c) => `\\${c}`);
+        query = query.ilike("title", `%${safeQ}%`);
     }
 
     if (beds && beds > 0) {
@@ -91,6 +94,7 @@ export async function fetchPropertyBySlug(slug: string): Promise<Property | null
         .from("properties")
         .select("*")
         .eq("slug", slug)
+        .eq("is_active", true)
         .single();
 
     if (error) {
