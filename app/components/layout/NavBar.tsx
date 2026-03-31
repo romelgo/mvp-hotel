@@ -13,17 +13,39 @@ export default function NavBar() {
     const { t } = useI18n();
     const [mounted, setMounted] = useState(false);
     const [user, setUser] = useState<User | null>(null);
+    const [isAdmin, setIsAdmin] = useState(false);
 
     useEffect(() => {
         setMounted(true);
         const getUser = async () => {
             const { data: { session } } = await supabase.auth.getSession();
-            setUser(session?.user || null);
+            const currentUser = session?.user || null;
+            setUser(currentUser);
+
+            if (currentUser) {
+                const { data: roleData } = await supabase
+                    .from('user_roles')
+                    .select('role')
+                    .eq('user_id', currentUser.id)
+                    .single();
+                setIsAdmin(roleData?.role === 'admin');
+            }
         };
         getUser();
 
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-            setUser(session?.user || null);
+        const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+            const currentUser = session?.user || null;
+            setUser(currentUser);
+            if (currentUser) {
+                const { data: roleData } = await supabase
+                    .from('user_roles')
+                    .select('role')
+                    .eq('user_id', currentUser.id)
+                    .single();
+                setIsAdmin(roleData?.role === 'admin');
+            } else {
+                setIsAdmin(false);
+            }
         });
 
         return () => subscription.unsubscribe();
@@ -34,11 +56,11 @@ export default function NavBar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
                     <Link href="/" className="flex-shrink-0 flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
-                        <div className="w-8 h-8 rounded-lg bg-nordic-dark flex items-center justify-center">
-                            <span className="material-icons text-white text-lg">apartment</span>
+                        <div className="w-8 h-8 rounded-lg bg-nordic-dark flex items-center justify-center shadow-sm">
+                            <span className="material-icons text-white text-[20px]">domain</span>
                         </div>
                         <span className="text-xl font-semibold tracking-tight text-nordic-dark dark:text-white">
-                            LuxeEstate
+                            MVP Hotel
                         </span>
                     </Link>
                     <div className="hidden md:flex items-center space-x-8">
@@ -99,7 +121,13 @@ export default function NavBar() {
                                             <p className="text-sm text-nordic-dark dark:text-white font-medium truncate">{user.user_metadata?.full_name || "User"}</p>
                                             <p className="text-xs text-nordic-dark/60 dark:text-gray-400 truncate">{user.email}</p>
                                         </div>
-                                        <button 
+                                        {isAdmin && (
+                                            <Link href="/admin/properties" className="w-full text-left px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors flex items-center gap-2 border-b border-gray-100 dark:border-white/10">
+                                                <span className="material-icons text-[18px]">admin_panel_settings</span>
+                                                Admin Panel
+                                            </Link>
+                                        )}
+                                        <button
                                             onClick={() => supabase.auth.signOut()}
                                             className="w-full text-left px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors flex items-center gap-2"
                                         >
